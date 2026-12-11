@@ -1,0 +1,31 @@
+{
+  "beats": [
+    { "narasi": "Tanggal satu. Gaji masuk. Rasanya kayak orang paling kaya sedunia.",
+      "caption": "TANGGAL 1/GAJI MASUK!",
+      "set": "hp", "layar": "saldo", "ekspresi": "senang", "efek": "koin", "stiker": "TANGGAL 1", "sfx": "koin", "kamera": "masuk" },
+    { "narasi": "Langsung traktir diri sendiri. Kan sudah kerja keras.",
+      "caption": "TRAKTIR DIRI/SENDIRI DULU",
+      "set": "taman", "ekspresi": "senang", "efek": "hati", "sfx": "pop" },
+    { "narasi": "Tanggal lima, notifikasi tagihan datang bertubi-tubi.",
+      "caption": "TANGGAL 5/TAGIHAN DATANG",
+      "set": "hp", "layar": "notif", "ekspresi": "kaget", "stiker": "TANGGAL 5", "sfx": "notification" },
+    { "narasi": "Tanggal sepuluh, saldo mulai kelihatan tipis.",
+      "caption": "TANGGAL 10/SALDO TIPIS",
+      "set": "hp", "layar": "grafik", "ekspresi": "berpikir", "efek": "tanda-tanya", "sfx": "woosh" },
+    { "narasi": "Tanggal dua puluh lima. Makan mi instan lagi.",
+      "caption": "TANGGAL 25/MI INSTAN LAGI",
+      "set": "gelap", "ekspresi": "sedih", "efek": "garis-fokus", "stiker": "TANGGAL 25", "sfx": "error", "kamera": "masuk" },
+    { "narasi": "Malamnya bengong. Uangnya perginya ke mana, ya?",
+      "caption": "UANGNYA/PERGI KE MANA?",
+      "set": "kamar", "layar": "kode", "ekspresi": "ngantuk", "efek": "zzz", "jeda": 0.5 },
+    { "narasi": "Ternyata bocornya kecil-kecil. Kopi, jajan, sama langganan yang lupa dibatalin.",
+      "caption": "BOCORNYA/KECIL-KECIL",
+      "set": "hp", "layar": "saldo", "ekspresi": "kaget", "efek": "lampu", "sfx": "ding" },
+    { "narasi": "Coba catat pengeluaran seminggu aja dulu. Nggak perlu ribet.",
+      "caption": "CATAT SEMINGGU/NGGAK PERLU RIBET",
+      "set": "studio", "ekspresi": "berpikir", "efek": "centang", "sfx": "ding", "kamera": "keluar" },
+    { "narasi": "Biar tanggal tua nggak jadi tanggal tangis. Kamu biasanya habis tanggal berapa? Komen, ya.",
+      "caption": "SALDOMU HABIS/TANGGAL BERAPA?",
+      "set": "panggung", "ekspresi": "senang", "efek": "confetti", "stiker": "KOMEN YA!", "lambai": 1, "sfx": "pop" }
+  ]
+}

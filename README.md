@@ -28,14 +28,15 @@ cp .env.example .env
 2. **Isi naskah & adegan** di `content/judul-video/story.json`:
    - `narasi`: teks yang diucapkan suara (TTS).
    - `caption`: teks besar di bawah layar (pakai `/` untuk memecah pergantian frasa).
-   - `set`: `"kamar"` | `"studio"` | `"panggung"` | `"hp"`
-   - `ekspresi`: `"netral"` | `"kaget"` | `"senang"` | `"berpikir"`
-   - `efek` *(opsional)*: `"tanda-seru"` | `"tanda-tanya"` | `"sparkle"` | `"confetti"` | `"centang"`
-   - `layar` *(opsional, untuk set kamar/hp)*: `"kode"` | `"tombol"` | `"ditekan"` | `"rilis"` | `"chat"` | `"notif"` | `"qris"`
+   - `set`: `"kamar"` | `"studio"` | `"panggung"` | `"hp"` | `"taman"` | `"gelap"`
+   - `ekspresi`: `"netral"` | `"kaget"` | `"senang"` | `"berpikir"` | `"sedih"` | `"ngantuk"`
+   - `efek` *(opsional)*: `"tanda-seru"` | `"tanda-tanya"` | `"sparkle"` | `"confetti"` | `"centang"` | `"lampu"` | `"hati"` | `"zzz"` | `"koin"` | `"garis-fokus"`
+   - `layar` *(opsional, untuk set kamar/hp)*: `"kode"` | `"tombol"` | `"ditekan"` | `"rilis"` | `"chat"` | `"notif"` | `"qris"` | `"saldo"` | `"grafik"` (layar saldo/grafik hanya tampil di set `hp`)
    - `gambar` *(opsional, untuk set hp)*: nama file screenshot PNG/JPG di folder `content/judul-video/`
    - `sfx` *(opsional)*: nama file di `assets/sfx/` (contoh: `"pop"`, `"koin"`, `"ding"`, `"error"`, `"woosh"`) atau `{ "nama": "koin", "pada": 0.4, "volume": 0.28 }`
    - `stiker` *(opsional)*: label kuning miring di tengah layar
    - `lambai` *(opsional)*: `1` untuk melambaikan tangan
+   - `kamera` *(opsional)*: `"masuk"` (zoom pelan mendekat) | `"keluar"` (menjauh)
    - `jeda` *(opsional)*: jeda ekstra setelah bicara dalam detik (default `0.3`)
 
 3. **Cek gambar preview per beat** (cepat, tanpa suara):

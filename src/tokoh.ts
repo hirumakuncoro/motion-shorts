@@ -2,8 +2,8 @@
 // Titik (0,0) = tengah pinggang. Kepala di sekitar y=-190.
 import { C } from "./gaya";
 
-export type Ekspresi = "netral" | "kaget" | "senang" | "berpikir";
-export const EKSPRESI: Ekspresi[] = ["netral", "kaget", "senang", "berpikir"];
+export type Ekspresi = "netral" | "kaget" | "senang" | "berpikir" | "sedih" | "ngantuk";
+export const EKSPRESI: Ekspresi[] = ["netral", "kaget", "senang", "berpikir", "sedih", "ngantuk"];
 
 const KULIT = "#F2C29B";
 const RAMBUT = "#2A2438";
@@ -13,6 +13,7 @@ const MULUT = "#7A2430";
 
 function mata(x: number, e: Ekspresi, kedip: boolean) {
   if (e === "senang") return `<path d="M${x - 16} -180 Q${x} -202 ${x + 16} -180" fill="none" ${G}/>`;
+  if (e === "ngantuk") return `<path d="M${x - 14} -183 H${x + 14}" fill="none" ${g(8)}/>`;
   const ry = kedip ? 2 : e === "kaget" ? 6 : 9;
   const rx = e === "kaget" ? 6 : 9;
   const cy = e === "berpikir" ? -189 : -186;
@@ -32,6 +33,8 @@ function gambarMulut(e: Ekspresi, t: number, bicara: boolean) {
     kaget: `<ellipse cy="-126" rx="14" ry="19" fill="${MULUT}" ${G}/>`,
     senang: `<path d="M-30 -144 Q0 -96 30 -144Z" fill="${MULUT}" ${G}/>`,
     berpikir: `<path d="M-16 -132 H16" fill="none" ${G}/>`,
+    sedih: `<path d="M-18 -128 Q0 -144 18 -128" fill="none" ${G}/>`,
+    ngantuk: `<ellipse cy="-130" rx="10" ry="${12 + Math.sin(t * 2.4) * 3}" fill="${MULUT}" ${G}/>`,
   }[e];
 }
 
@@ -45,13 +48,19 @@ function wajah(e: Ekspresi, t: number, bicara: boolean) {
   const keringat = e === "kaget"
     ? `<path transform="translate(0 ${Math.sin(t * 8) * 4})" d="M104 -230 Q124 -196 104 -186 Q84 -196 104 -230Z" fill="#BFE8FF" ${g(5)}/>`
     : "";
+  const alis = e === "sedih"
+    ? `<path d="M-58 -218 L-20 -234 M20 -234 L58 -218" fill="none" ${g(8)}/>`
+    : `<path d="M-58 ${alisKiri} H-20 M20 ${alisKanan} H58" fill="none" ${g(8)}/>`;
+  const air = e === "sedih"
+    ? `<path transform="translate(0 ${(t * 60) % 50})" d="M-52 -164 Q-42 -148 -52 -142 Q-62 -148 -52 -164Z" fill="#BFE8FF" ${g(4)}/>`
+    : "";
   return `<circle cy="-190" r="96" fill="${KULIT}" ${G}/>
   ${pipi}
   <path d="M-96 -190 Q-112 -306 0 -296 Q112 -306 96 -190 Q72 -252 0 -246 Q-72 -252 -96 -190Z" fill="${RAMBUT}" ${G}/>
   ${mata(-38, e, kedip)}${mata(38, e, kedip)}
   <g fill="#fff" fill-opacity=".35" ${g(6)}><circle cx="-38" cy="-186" r="30"/><circle cx="38" cy="-186" r="30"/><path d="M-8 -190 H8" fill="none"/></g>
-  <path d="M-58 ${alisKiri} H-20 M20 ${alisKanan} H58" fill="none" ${g(8)}/>
-  ${gambarMulut(e, t, bicara)}${keringat}`;
+  ${alis}
+  ${gambarMulut(e, t, bicara)}${keringat}${air}`;
 }
 
 /** Satu lengan; sudut 0 = menggantung lurus, negatif = terangkat ke luar (sisi kanan). */

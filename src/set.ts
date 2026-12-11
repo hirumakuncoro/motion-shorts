@@ -1,11 +1,11 @@
 // Koleksi set latar dan prop. Tokoh digambar di antara `belakang` dan `depan`.
 import { C, FONT, H, W } from "./gaya";
 
-export type SetNama = "kamar" | "studio" | "panggung" | "hp";
-export const SET_NAMA: SetNama[] = ["kamar", "studio", "panggung", "hp"];
+export type SetNama = "kamar" | "studio" | "panggung" | "hp" | "taman" | "gelap";
+export const SET_NAMA: SetNama[] = ["kamar", "studio", "panggung", "hp", "taman", "gelap"];
 
-export type Layar = "kode" | "tombol" | "ditekan" | "rilis" | "chat" | "notif" | "qris";
-export const LAYAR: Layar[] = ["kode", "tombol", "ditekan", "rilis", "chat", "notif", "qris"];
+export type Layar = "kode" | "tombol" | "ditekan" | "rilis" | "chat" | "notif" | "qris" | "saldo" | "grafik";
+export const LAYAR: Layar[] = ["kode", "tombol", "ditekan", "rilis", "chat", "notif", "qris", "saldo", "grafik"];
 
 export type OpsiSet = {
   set?: SetNama;
@@ -16,7 +16,8 @@ export type OpsiSet = {
 
 export function posTokoh(set: SetNama = "kamar") {
   if (set === "hp") return { x: 310, y: 1210 };
-  if (set === "studio" || set === "panggung") return { x: 540, y: 1180 };
+  if (set === "studio" || set === "panggung" || set === "gelap") return { x: 540, y: 1180 };
+  if (set === "taman") return { x: 540, y: 1200 };
   return { x: 380, y: 1225 };
 }
 
@@ -42,6 +43,25 @@ export function belakang({ set = "kamar", jam = 0 }: OpsiSet = {}): string {
     <circle cx="540" cy="760" r="320" fill="${C.kuning}" opacity=".07"/>
     <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#242C75"/>
     <ellipse cx="540" cy="${LANTAI_Y + 28}" rx="260" ry="26" fill="${C.garis}" opacity=".25"/>`;
+  }
+
+  if (set === "taman") {
+    const awan = (x: number, y: number, k: number) =>
+      `<g transform="translate(${x} ${y}) scale(${k})" fill="#fff" opacity=".9"><ellipse rx="90" ry="34"/><ellipse cx="-40" cy="-22" rx="50" ry="36"/><ellipse cx="30" cy="-30" rx="56" ry="40"/></g>`;
+    return `<rect width="${W}" height="${H}" fill="#8FD3F4"/>
+    <circle cx="860" cy="320" r="110" fill="${C.kuning}" ${G}/>
+    ${awan(260, 420, 1.3)}${awan(700, 640, 1)}${awan(120, 800, 0.8)}
+    <path d="M-20 1140 Q250 960 520 1130 T1100 1090 V${LANTAI_Y} H-20Z" fill="#5BBF7A" ${G}/>
+    <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#3FA463"/>
+    <ellipse cx="540" cy="${LANTAI_Y + 25}" rx="220" ry="24" fill="#2B7A47" opacity=".5"/>`;
+  }
+
+  if (set === "gelap") {
+    return `<rect width="${W}" height="${H}" fill="#14112A"/>
+    <circle cx="540" cy="700" r="420" fill="${C.coral}" opacity=".10"/>
+    <circle cx="540" cy="700" r="260" fill="${C.coral}" opacity=".10"/>
+    <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#0D0B1E"/>
+    <ellipse cx="540" cy="${LANTAI_Y + 25}" rx="220" ry="24" fill="#000" opacity=".5"/>`;
   }
 
   if (set === "hp") {
@@ -100,6 +120,18 @@ function isiLayarHp(l: Layar) {
     <rect x="-36" y="-82" width="124" height="16" rx="8" fill="${C.garis}"/>
     <rect x="-36" y="-54" width="88" height="12" rx="6" fill="#7D85B2"/>`;
   }
+  if (l === "saldo") {
+    return `<rect x="-135" y="-240" width="270" height="480" fill="#F4F6FF"/>
+    <rect x="-135" y="-240" width="270" height="140" fill="${C.teal}"/>
+    <rect x="-90" y="-196" width="100" height="14" rx="7" fill="#fff" opacity=".7"/>
+    <rect x="-90" y="-160" width="180" height="40" rx="12" fill="#fff"/>
+    ${[-60, 10, 80].map((y, i) => `<rect x="-110" y="${y}" width="220" height="50" rx="14" fill="#fff" ${g(4)}/><rect x="-92" y="${y + 18}" width="${[110, 80, 130][i]}" height="12" rx="6" fill="#8FA0FF"/><rect x="48" y="${y + 18}" width="46" height="12" rx="6" fill="${C.coral}"/>`).join("")}`;
+  }
+  if (l === "grafik") {
+    return `<rect x="-135" y="-240" width="270" height="480" fill="#F4F6FF"/>
+    <rect x="-135" y="-240" width="270" height="64" fill="${C.indigo}"/>
+    ${[60, 120, 90, 180, 150, 230].map((h, i) => `<rect x="${-110 + i * 38}" y="${200 - h}" width="28" height="${h}" rx="6" fill="${i === 5 ? C.coral : C.indigo}" ${g(4)}/>`).join("")}`;
+  }
   if (l === "qris") {
     return `<rect x="-135" y="-240" width="270" height="480" fill="${C.putih}"/>
     <rect x="-135" y="-240" width="270" height="68" fill="${C.coral}"/>
@@ -115,7 +147,7 @@ function isiLayarHp(l: Layar) {
 }
 
 export function depan({ set = "kamar", layar = "kode", gambar }: OpsiSet = {}): string {
-  if (set === "studio" || set === "panggung") return "";
+  if (set === "studio" || set === "panggung" || set === "taman" || set === "gelap") return "";
 
   if (set === "hp") {
     const konten = gambar

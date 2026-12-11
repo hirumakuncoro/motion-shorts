@@ -22,9 +22,9 @@ Bun + TypeScript, KISS, dependency minimal (`@resvg/resvg-js`). Tanpa REST API A
 ## Struktur kode
 
 - `src/gaya.ts`: ukuran, palet, font Montserrat ExtraBold, easing, caption, stiker, watermark.
-- `src/tokoh.ts`: tokoh utama, ekspresi (`netral`, `kaget`, `senang`, `berpikir`), animasi mulut bicara.
-- `src/set.ts`: koleksi set (`kamar`, `studio`, `panggung`, `hp`) dan layar/screenshot HP.
-- `src/efek.ts`: koleksi efek (`tanda-seru`, `tanda-tanya`, `sparkle`, `confetti`, `centang`).
+- `src/tokoh.ts`: tokoh utama, ekspresi (`netral`, `kaget`, `senang`, `berpikir`, `sedih`, `ngantuk`), animasi mulut bicara.
+- `src/set.ts`: koleksi set (`kamar`, `studio`, `panggung`, `hp`, `taman`, `gelap`) dan layar/screenshot HP.
+- `src/efek.ts`: koleksi efek (`tanda-seru`, `tanda-tanya`, `sparkle`, `confetti`, `centang`, `lampu`, `hati`, `zzz`, `koin`, `garis-fokus`).
 - `src/tts.ts`: Google TTS (utama) + `edge-tts` (cadangan).
 - `src/video.ts`: baca `story.json` (+ opsional `custom.ts`), render SVG → PNG → ffmpeg + mixing SFX dari `assets/sfx/`.
 - `src/baru.ts`: generator folder `content/<nama>/` (`brief.md` + `story.json`).

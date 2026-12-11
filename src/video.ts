@@ -22,6 +22,7 @@ type Beat = {
   gambar?: string;
   efek?: Efek;
   lambai?: number;
+  kamera?: "masuk" | "keluar";
   jeda?: number;
   sfx?: SfxInput;
   custom?: string;
@@ -81,6 +82,7 @@ for (const [i, b] of beats.entries()) {
     : b.set && !SET_NAMA.includes(b.set) ? `set harus salah satu dari: ${SET_NAMA.join(", ")}`
     : b.layar && !LAYAR.includes(b.layar) ? `layar harus salah satu dari: ${LAYAR.join(", ")}`
     : b.efek && !EFEK.includes(b.efek) ? `efek harus salah satu dari: ${EFEK.join(", ")}`
+    : b.kamera && b.kamera !== "masuk" && b.kamera !== "keluar" ? `kamera harus "masuk" atau "keluar"`
     : "";
   if (err) throw new Error(`${file}: beat ${i + 1}: ${err}`);
 
@@ -128,8 +130,10 @@ function frame(b: Beat, beatIndex: number, u: number, t: number, bicara: number)
   const efekNama = b.efek ?? (b.ekspresi === "kaget" ? "tanda-seru" : undefined);
   const ctx: CustomContext = { u, t, bicara, beatIndex, custom: b.custom };
 
+  // Zoom pelan ke tengah layar sepanjang beat; caption ikut ke dalam grup, jadi ikut membesar sedikit.
+  const zoom = b.kamera === "masuk" ? 1 + Math.min(u / 4, 1) * 0.08 : b.kamera === "keluar" ? 1.08 - Math.min(u / 4, 1) * 0.08 : 1;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <g transform="translate(${goyang} ${-goyang / 2})">
+  <g transform="translate(${W / 2} ${H / 2}) scale(${zoom}) translate(${-W / 2} ${-H / 2})"><g transform="translate(${goyang} ${-goyang / 2})">
     ${belakang({ set, jam: t * 40 })}
     ${customMod.belakang ? customMod.belakang(ctx) : ""}
     <g transform="translate(${pos.x} ${pos.y + (1 - prog(u, 0, 0.4)) * 40})">${tokoh(t, b.ekspresi, b.lambai ? prog(u, 0.3, 0.3) : 0, sedangBicara)}</g>
@@ -138,7 +142,7 @@ function frame(b: Beat, beatIndex: number, u: number, t: number, bicara: number)
     ${efekNama ? efek(efekNama, u, t) : ""}
     ${b.stiker ? pop(u, 0.5, 540, 840, stiker(b.stiker), -4) : ""}
     ${pop(u - capMulai, 0, 540, 1600, caption(cap))}
-  </g>${watermark()}</svg>`;
+  </g></g>${watermark()}</svg>`;
 }
 
 const render = (svg: string) =>
