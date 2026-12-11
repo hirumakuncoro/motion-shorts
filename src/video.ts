@@ -178,7 +178,7 @@ let t0 = 0;
 for (const [i, b] of beats.entries()) {
   const asli = await tts(b.narasi);
   const audio = asli ? `${work}/${i}.wav` : null;
-  const potong = "silenceremove=start_periods=1:start_threshold=-40dB:start_silence=0.05";
+  const potong = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.05";
   if (asli) await $`ffmpeg -v error -y -i ${asli} -af ${`${potong},areverse,${potong},areverse`} ${audio}`;
   const bicara = audio
     ? Number(await $`ffprobe -v error -show_entries format=duration -of csv=p=0 ${audio}`.text())
@@ -227,5 +227,5 @@ for (const [i, b] of beats.entries()) {
 }
 
 await Bun.write(`${work}/list.txt`, beats.map((_, i) => `file '${i}.mp4'`).join("\n"));
-await $`ffmpeg -v error -y -f concat -safe 0 -i ${work}/list.txt -c copy out/${name}.mp4`;
+await $`ffmpeg -v error -y -f concat -safe 0 -i ${work}/list.txt -c:v copy -c:a aac -b:a 192k out/${name}.mp4`;
 console.log(`jadi: out/${name}.mp4 (${t0.toFixed(1)} dtk)`);
