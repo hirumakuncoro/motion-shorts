@@ -1,0 +1,10 @@
+{
+  "beats": [
+    { "narasi": "Pembeli kirim screenshot, sudah ditransfer ya kak.", "caption": "SUDAH TF YA KAK", "set": "hp", "layar": "chat", "ekspresi": "netral", "sfx": "pop" },
+    { "narasi": "Eits, jangan langsung percaya. Screenshot bisa diedit.", "caption": "JANGAN PERCAYA DULU/BISA DIEDIT", "set": "studio", "ekspresi": "kaget", "efek": "tanda-seru", "sfx": "error" },
+    { "narasi": "Bukti yang benar itu uang masuk di aplikasimu sendiri.", "caption": "CEK MUTASI/SENDIRI", "set": "hp", "layar": "notif", "ekspresi": "senang", "efek": "centang" },
+    { "narasi": "Tapi ngecek riwayat tiap ada pembeli, capek juga.", "caption": "CAPEK NGECEK?", "set": "kamar", "ekspresi": "berpikir", "efek": "tanda-tanya" },
+    { "narasi": "Kalau pakai Kris, beberapa penyedia punya soundbox. Uang masuk, langsung bunyi.", "caption": "QRIS SOUNDBOX/LANGSUNG BUNYI", "set": "panggung", "ekspresi": "senang", "stiker": "SOUNDBOX", "efek": "sparkle", "sfx": "ding" },
+    { "narasi": "Masih banyak yang manual di usahamu? Ngobrol aja.", "caption": "NGOBROL AJA", "set": "studio", "ekspresi": "senang", "lambai": 1 }
+  ]
+}

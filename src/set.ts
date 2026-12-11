@@ -1,0 +1,143 @@
+// Koleksi set latar dan prop. Tokoh digambar di antara `belakang` dan `depan`.
+import { C, FONT, H, W } from "./gaya";
+
+export type SetNama = "kamar" | "studio" | "panggung" | "hp";
+export const SET_NAMA: SetNama[] = ["kamar", "studio", "panggung", "hp"];
+
+export type Layar = "kode" | "tombol" | "ditekan" | "rilis" | "chat" | "notif" | "qris";
+export const LAYAR: Layar[] = ["kode", "tombol", "ditekan", "rilis", "chat", "notif", "qris"];
+
+export type OpsiSet = {
+  set?: SetNama;
+  jam?: number; // sudut jarum menit (derajat)
+  layar?: Layar;
+  gambar?: string; // data URI screenshot untuk set "hp"
+};
+
+export function posTokoh(set: SetNama = "kamar") {
+  if (set === "hp") return { x: 310, y: 1210 };
+  if (set === "studio" || set === "panggung") return { x: 540, y: 1180 };
+  return { x: 380, y: 1225 };
+}
+
+const MEJA_Y = 1190;
+const LANTAI_Y = 1340;
+const g = (w = 7) => `stroke="${C.garis}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
+const G = g();
+
+const bintang = [[150, 380], [260, 470], [420, 400], [210, 640], [380, 600], [330, 340]];
+
+export function belakang({ set = "kamar", jam = 0 }: OpsiSet = {}): string {
+  if (set === "studio") {
+    return `<rect width="${W}" height="${H}" fill="#177E83"/>
+    <circle cx="880" cy="340" r="240" fill="#fff" opacity=".08"/>
+    <circle cx="190" cy="680" r="170" fill="${C.kuning}" opacity=".12"/>
+    <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#116266"/>
+    <ellipse cx="540" cy="${LANTAI_Y + 25}" rx="220" ry="24" fill="#0B4649" opacity=".45"/>`;
+  }
+
+  if (set === "panggung") {
+    return `<rect width="${W}" height="${H}" fill="#323C96"/>
+    <polygon points="540,120 120,1360 960,1360" fill="#fff" opacity=".08"/>
+    <circle cx="540" cy="760" r="320" fill="${C.kuning}" opacity=".07"/>
+    <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#242C75"/>
+    <ellipse cx="540" cy="${LANTAI_Y + 28}" rx="260" ry="26" fill="${C.garis}" opacity=".25"/>`;
+  }
+
+  if (set === "hp") {
+    return `<rect width="${W}" height="${H}" fill="#2E3A9C"/>
+    <circle cx="220" cy="360" r="210" fill="#fff" opacity=".06"/>
+    <circle cx="840" cy="940" r="300" fill="${C.teal}" opacity=".18"/>
+    <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#222B78"/>
+    <ellipse cx="310" cy="${LANTAI_Y + 24}" rx="170" ry="22" fill="${C.garis}" opacity=".28"/>`;
+  }
+
+  // Default: "kamar" (kamar kerja malam)
+  const hand = (deg: number, len: number, w: number) =>
+    `<path d="M0 0 V${-len}" transform="rotate(${deg})" stroke="${C.garis}" stroke-width="${w}" stroke-linecap="round"/>`;
+  return `<rect width="${W}" height="${H}" fill="${C.indigo}"/>
+  <circle cx="900" cy="300" r="260" fill="#fff" opacity=".06"/><circle cx="160" cy="1000" r="200" fill="#fff" opacity=".05"/>
+  <rect y="${LANTAI_Y}" width="${W}" height="${H - LANTAI_Y}" fill="#3A47B0"/>
+  <g>
+    <rect x="90" y="320" width="400" height="400" fill="#1B2150" ${G}/>
+    ${bintang.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="${C.kuning}"/>`).join("")}
+    <circle cx="390" cy="450" r="42" fill="${C.krem}"/><circle cx="410" cy="438" r="38" fill="#1B2150"/>
+    <path d="M290 320 V720 M90 520 H490" stroke="${C.garis}" stroke-width="10"/>
+  </g>
+  <g transform="translate(800 470)">
+    <circle r="95" fill="${C.krem}" ${G}/>
+    ${[0, 90, 180, 270].map((a) => `<path d="M0 -78 V-62" transform="rotate(${a})" stroke="${C.garis}" stroke-width="6"/>`).join("")}
+    ${hand(jam / 12, 46, 9)}${hand(jam, 68, 6)}<circle r="8" fill="${C.coral}"/>
+  </g>`;
+}
+
+function isiLayarLaptop(l: Layar) {
+  const tombol = (skala: number, warna: string, label: string) =>
+    `<g transform="translate(0 4) scale(${skala})"><rect x="-75" y="-24" width="150" height="48" rx="24" fill="${warna}" ${g(5)}/>
+    <text y="9" text-anchor="middle" font-family="${FONT}" font-size="26" fill="#fff">${label}</text></g>`;
+  if (l === "tombol") return tombol(1, C.coral, "RILIS");
+  if (l === "ditekan") return tombol(0.9, "#D9503E", "RILIS");
+  if (l === "rilis") {
+    return `<rect x="-100" y="-62" width="200" height="124" fill="${C.teal}"/>
+    <path d="M-34 4 L-10 30 L38 -26" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>`;
+  }
+  return [-34, -8, 18, 44].map((y, i) => `<rect x="-84" y="${y}" width="${[110, 150, 80, 130][i]}" height="10" rx="5" fill="#8FA0FF"/>`).join("");
+}
+
+function isiLayarHp(l: Layar) {
+  if (l === "chat") {
+    return `<rect x="-135" y="-240" width="270" height="480" fill="#F4F6FF"/>
+    <rect x="-135" y="-240" width="270" height="64" fill="${C.indigo}"/>
+    <rect x="-110" y="-140" width="175" height="52" rx="16" fill="${C.putih}" ${g(4)}/>
+    <rect x="-65" y="-66" width="175" height="52" rx="16" fill="${C.kuning}" ${g(4)}/>
+    <rect x="-110" y="8" width="190" height="52" rx="16" fill="${C.putih}" ${g(4)}/>
+    <rect x="-45" y="82" width="155" height="52" rx="16" fill="${C.teal}" ${g(4)}/>`;
+  }
+  if (l === "notif") {
+    return `<rect x="-135" y="-240" width="270" height="480" fill="#1F2766"/>
+    <rect x="-112" y="-120" width="224" height="108" rx="20" fill="${C.krem}" ${g(5)}/>
+    <circle cx="-72" cy="-66" r="20" fill="${C.coral}"/>
+    <rect x="-36" y="-82" width="124" height="16" rx="8" fill="${C.garis}"/>
+    <rect x="-36" y="-54" width="88" height="12" rx="6" fill="#7D85B2"/>`;
+  }
+  if (l === "qris") {
+    return `<rect x="-135" y="-240" width="270" height="480" fill="${C.putih}"/>
+    <rect x="-135" y="-240" width="270" height="68" fill="${C.coral}"/>
+    <text y="-196" text-anchor="middle" font-family="${FONT}" font-size="28" fill="#fff">QRIS</text>
+    <rect x="-80" y="-120" width="160" height="160" rx="14" fill="${C.krem}" ${g(5)}/>
+    <rect x="-56" y="-96" width="44" height="44" fill="${C.garis}"/>
+    <rect x="12" y="-96" width="44" height="44" fill="${C.garis}"/>
+    <rect x="-56" y="-28" width="44" height="44" fill="${C.garis}"/>
+    <rect x="12" y="-28" width="44" height="44" fill="${C.teal}"/>
+    <rect x="-80" y="76" width="160" height="42" rx="21" fill="${C.indigo}"/>`;
+  }
+  return `<rect x="-135" y="-240" width="270" height="480" fill="#2B3480"/>${isiLayarLaptop(l)}`;
+}
+
+export function depan({ set = "kamar", layar = "kode", gambar }: OpsiSet = {}): string {
+  if (set === "studio" || set === "panggung") return "";
+
+  if (set === "hp") {
+    const konten = gambar
+      ? `<image href="${gambar}" x="-135" y="-240" width="270" height="480" preserveAspectRatio="xMidYMid slice"/>`
+      : isiLayarHp(layar);
+    return `<g transform="translate(760 940)">
+      <defs><clipPath id="layar-hp"><rect x="-135" y="-240" width="270" height="480" rx="26"/></clipPath></defs>
+      <rect x="-144" y="-262" width="308" height="544" rx="42" fill="#000" opacity=".22"/>
+      <rect x="-154" y="-272" width="308" height="544" rx="42" fill="${C.garis}" ${G}/>
+      <g clip-path="url(#layar-hp)">${konten}</g>
+      <rect x="-135" y="-240" width="270" height="480" rx="26" fill="none" stroke="#36314A" stroke-width="4"/>
+      <rect x="-42" y="-256" width="84" height="10" rx="5" fill="#46405E"/>
+    </g>`;
+  }
+
+  // Default: "kamar" (meja + laptop)
+  return `<rect x="-20" y="${MEJA_Y}" width="${W + 40}" height="150" fill="#8A5A3C" ${G}/>
+  <rect x="-20" y="${MEJA_Y}" width="${W + 40}" height="34" fill="#A9714B" ${G}/>
+  <g transform="translate(790 ${MEJA_Y})">
+    <rect x="-130" y="-176" width="260" height="176" rx="14" fill="${C.garis}"/>
+    <rect x="-112" y="-160" width="224" height="140" fill="#2B3480"/>
+    <g transform="translate(0 -90)">${isiLayarLaptop(layar)}</g>
+    <path d="M-160 0 L-130 -10 H130 L160 0Z" fill="#CBD0F5" ${g(5)}/>
+  </g>`;
+}

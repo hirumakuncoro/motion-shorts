@@ -1,0 +1,8 @@
+{
+  "beats": [
+    { "narasi": "Teman streamer keberatan. Saweran dipotong lima persen tiap transaksi.", "caption": "DIPOTONG/5% TIAP SAWERAN", "stiker": "POTONGAN 5%", "ekspresi": "netral", "layar": "kode" },
+    { "narasi": "Lima persen lagi pas tarik dana.", "caption": "5% LAGI/PAS TARIK", "stiker": "5% LAGI", "ekspresi": "kaget", "layar": "kode" },
+    { "narasi": "Makanya aku bikin Sawerblox.", "caption": "AKU BIKIN/SAWERBLOX", "ekspresi": "netral", "layar": "tombol" },
+    { "narasi": "Dananya langsung masuk ke kreator.", "caption": "LANGSUNG/KE KREATOR", "ekspresi": "senang", "layar": "rilis", "lambai": 1 }
+  ]
+}

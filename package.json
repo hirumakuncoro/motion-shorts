@@ -1,0 +1,16 @@
+{
+  "scripts": {
+    "baru": "bun src/baru.ts",
+    "preview": "bun src/video.ts preview",
+    "render": "bun src/video.ts",
+    "video": "bun src/video.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}

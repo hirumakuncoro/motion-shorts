@@ -1,0 +1,28 @@
+{
+  "beats": [
+    { "narasi": "Sebelum kasih nama ke dede bayi, coba lima hal ini dulu!",
+      "caption": "Sebelum kasih nama / coba 5 hal ini dulu!",
+      "set": "kamar", "ekspresi": "kaget", "efek": "tanda-seru", "sfx": "pop" },
+    { "narasi": "Satu, tentukan doanya. Misalnya Farzan untuk bijaksana, atau Haidar untuk pemberani.",
+      "caption": "1. Tentukan doanya / Farzan: bijaksana / Haidar: pemberani",
+      "set": "studio", "ekspresi": "senang", "efek": "sparkle", "sfx": "ding" },
+    { "narasi": "Dua, cek maknanya. Jangan cuma karena terdengar keren.",
+      "caption": "2. Cek maknanya / jangan cuma keren",
+      "set": "studio", "ekspresi": "berpikir", "efek": "tanda-tanya", "sfx": "woosh" },
+    { "narasi": "Tiga, ucapkan nama lengkapnya dengan lantang. Enak didengar? Gampang dipanggil?",
+      "caption": "3. Ucapkan dengan lantang / enak didengar?",
+      "set": "panggung", "ekspresi": "netral", "sfx": "pop" },
+    { "narasi": "Empat, bayangkan nama itu dipakai sampai dewasa, bahkan saat sudah bekerja.",
+      "caption": "4. Bayangkan / sampai dia dewasa",
+      "set": "kamar", "ekspresi": "berpikir", "sfx": "woosh" },
+    { "narasi": "Lima, baru pilih yang paling klik di hati.",
+      "caption": "5. Pilih yang paling / klik di hati",
+      "set": "studio", "ekspresi": "senang", "efek": "centang", "sfx": "ding" },
+    { "narasi": "Karena nama adalah hadiah pertama dari orang tua, sekaligus doa.",
+      "caption": "Nama adalah / hadiah pertama / sekaligus doa",
+      "set": "kamar", "ekspresi": "senang", "efek": "sparkle", "jeda": 0.5 },
+    { "narasi": "Mau daftar tujuh ribu lebih nama beserta artinya? Gratis. Komen ya, nanti dikasih linknya.",
+      "caption": "7.000+ nama + arti / GRATIS / komen untuk link",
+      "set": "panggung", "ekspresi": "senang", "efek": "confetti", "stiker": "KOMEN: NAMA", "lambai": 1, "sfx": "pop" }
+  ]
+}

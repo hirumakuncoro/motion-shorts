@@ -1,0 +1,11 @@
+{
+  "beats": [
+    { "narasi": "Software engineer itu kerjanya ngetik kode doang?", "caption": "SOFTWARE ENGINEER/NGODING DOANG?", "ekspresi": "netral", "layar": "kode" },
+    { "narasi": "Nggak juga. Awalnya justru dengerin masalah orang.", "caption": "NGGAK JUGA/DENGERIN DULU", "stiker": "CHAT NUMPUK", "ekspresi": "kaget", "layar": "kode" },
+    { "narasi": "Terus mikirin solusi yang paling simpel.", "caption": "CARI SOLUSI/PALING SIMPEL", "ekspresi": "senang", "layar": "kode" },
+    { "narasi": "Baru ditulis kodenya, dites, lalu dirilis.", "caption": "TULIS KODE/TES, RILIS", "ekspresi": "netral", "layar": "tombol" },
+    { "narasi": "Kalau ada error? Ya dibenerin lagi.", "caption": "ADA ERROR?/BENERIN LAGI", "stiker": "ERROR!", "ekspresi": "kaget", "layar": "ditekan" },
+    { "narasi": "Saya pernah bikin bot Telegram, website, sampai aplikasi kecil buat bantu kerjaan harian.", "caption": "PERNAH BIKIN/BOT, WEBSITE/APLIKASI", "ekspresi": "senang", "layar": "rilis" },
+    { "narasi": "Punya kerjaan yang masih manual? Ngobrol aja.", "caption": "MASIH MANUAL?/NGOBROL AJA", "ekspresi": "senang", "layar": "rilis", "lambai": 1 }
+  ]
+}
