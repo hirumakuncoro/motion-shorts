@@ -28,9 +28,9 @@ cp .env.example .env
 2. **Isi naskah & adegan** di `content/judul-video/story.json`:
    - `narasi`: teks yang diucapkan suara (TTS).
    - `caption`: teks besar di bawah layar (pakai `/` untuk memecah pergantian frasa).
-   - `set`: `"kamar"` | `"studio"` | `"panggung"` | `"hp"` | `"taman"` | `"gelap"`
+   - `set`: `"kamar"` | `"studio"` | `"panggung"` | `"hp"` | `"taman"` | `"gelap"` | `"kafe"` | `"kantor"` | `"jalan"` | `"dapur"` | `"kelas"` | `"pantai"` | `"kota-malam"` | `"abstrak"` | `"angkasa"`
    - `ekspresi`: `"netral"` | `"kaget"` | `"senang"` | `"berpikir"` | `"sedih"` | `"ngantuk"`
-   - `efek` *(opsional)*: `"tanda-seru"` | `"tanda-tanya"` | `"sparkle"` | `"confetti"` | `"centang"` | `"lampu"` | `"hati"` | `"zzz"` | `"koin"` | `"garis-fokus"`
+   - `efek` *(opsional)*: `"tanda-seru"` | `"tanda-tanya"` | `"sparkle"` | `"confetti"` | `"centang"` | `"lampu"` | `"hati"` | `"zzz"` | `"koin"` | `"garis-fokus"` | `"petir"` | `"api"` | `"ledakan"` | `"panah-naik"` | `"panah-turun"` | `"silang"` | `"bintang-jatuh"` | `"hujan"` | `"gelembung"` | `"salju"` | `"gelombang"` | `"roket"`
    - `layar` *(opsional, untuk set kamar/hp)*: `"kode"` | `"tombol"` | `"ditekan"` | `"rilis"` | `"chat"` | `"notif"` | `"qris"` | `"saldo"` | `"grafik"` (layar saldo/grafik hanya tampil di set `hp`)
    - `gambar` *(opsional, untuk set hp)*: nama file screenshot PNG/JPG di folder `content/judul-video/`
    - `sfx` *(opsional)*: nama file di `assets/sfx/` (contoh: `"pop"`, `"koin"`, `"ding"`, `"error"`, `"woosh"`) atau `{ "nama": "koin", "pada": 0.4, "volume": 0.28 }`
